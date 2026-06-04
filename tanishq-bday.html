@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>happy 17, tanishq 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blush-light: #fef0f3;
+  --blush: #fad4df;
+  --rose: #e8a0b4;
+  --deep-rose: #c4607a;
+  --cream: #fdf7f4;
+  --text-dark: #3a1f2a;
+  --text-mid: #7a4058;
+  --text-soft: #b07888;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #0d0d0d;
+  font-family: 'JetBrains Mono', monospace;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ─── GATEWAY ─── */
+#gateway {
+  position: fixed; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: #0d0d0d;
+  z-index: 100;
+  transition: opacity 0.9s ease;
+}
+#gateway.exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.g-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #444;
+  margin-bottom: 3rem;
+}
+.g-main {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #c8c8c8;
+  line-height: 2;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.g-main span {
+  color: #fff;
+  font-weight: 400;
+}
+.g-sub {
+  font-size: 0.68rem;
+  color: #555;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.g-sub em {
+  color: #888;
+  font-style: normal;
+}
+
+.g-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 260px;
+}
+.g-yes {
+  background: #fff;
+  border: none;
+  color: #0d0d0d;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.g-yes:active { background: #ddd; transform: scale(0.97); }
+
+.g-no {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #444;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.g-no:active { border-color: #555; color: #777; }
+
+.g-footer {
+  position: absolute;
+  bottom: 1.8rem;
+  font-size: 0.58rem;
+  color: #2a2a2a;
+  letter-spacing: 0.15em;
+}
+
+/* ─── GATEWAY NO RESPONSE ─── */
+#g-no-screen {
+  position: fixed; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: #0d0d0d;
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  text-align: center;
+}
+#g-no-screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.gno-emoji { font-size: 2.5rem; margin-bottom: 1.8rem; }
+.gno-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: #888;
+  line-height: 2;
+  max-width: 280px;
+  margin-bottom: 2.5rem;
+}
+.gno-text span { color: #ccc; }
+.gno-back {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #555;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.gno-back:active { color: #aaa; border-color: #555; }
+
+/* ─── PROPOSAL WRAPPER ─── */
+#proposal {
+  position: fixed; inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  background: var(--cream);
+}
+#proposal.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── Petals ─── */
+.petals {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -50px;
+  border-radius: 150% 0 150% 0;
+  opacity: 0;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0%   { transform: translateX(0px)   rotate(0deg);   opacity: 0;   top: -50px; }
+  8%   { opacity: 0.75; }
+  85%  { opacity: 0.5; }
+  100% { transform: translateX(70px)  rotate(380deg); opacity: 0;   top: 108vh; }
+}
+
+/* ─── Screens ─── */
+.screen {
+  position: fixed; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.85s ease;
+  z-index: 10;
+}
+.screen.active { opacity: 1; pointer-events: all; }
+.screen.exit   { opacity: 0; pointer-events: none; }
+
+#intro {
+  background: radial-gradient(ellipse at 30% 20%, #fde8ef 0%, #fdf2f0 60%, #fcede8 100%);
+}
+.intro-bloom {
+  font-size: 3rem; margin-bottom: 0.5rem;
+  animation: bloom 2.2s ease-in-out infinite;
+}
+@keyframes bloom {
+  0%,100% { transform: scale(1) rotate(-3deg); }
+  50%      { transform: scale(1.12) rotate(3deg); }
+}
+.intro-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.5rem; font-weight: 300; font-style: italic;
+  color: var(--deep-rose); letter-spacing: 0.04em; line-height: 1;
+  margin-bottom: 0.6rem;
+}
+.intro-tagline {
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text-soft); margin-bottom: 3.5rem;
+  max-width: 280px; text-align: center; line-height: 1.8;
+}
+.begin-btn {
+  background: transparent; border: 1.5px solid var(--rose);
+  color: var(--deep-rose); font-family: 'Lato', sans-serif;
+  font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.85rem 2.2rem; border-radius: 100px; cursor: pointer;
+  animation: pulseRing 2.5s ease-in-out infinite;
+}
+@keyframes pulseRing {
+  0%,100% { box-shadow: 0 0 0 0 rgba(196,96,122,0.25); }
+  50%      { box-shadow: 0 0 0 10px rgba(196,96,122,0); }
+}
+.begin-btn:active { background: var(--rose); color: white; }
+
+/* ─── Letter card ─── */
+.letter-card {
+  background: #fff;
+  border: 1px solid rgba(232,160,180,0.3);
+  border-radius: 20px;
+  padding: 2.2rem 1.6rem;
+  width: 100%; max-width: 340px;
+  display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+  box-shadow: 0 8px 40px rgba(196,96,122,0.08), 0 2px 12px rgba(196,96,122,0.05);
+}
+.letter-numeral {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--rose);
+}
+.letter-divider {
+  width: 32px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose), transparent);
+}
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18rem; line-height: 1.9; font-weight: 300;
+  color: var(--text-dark); text-align: center;
+}
+.letter-body em { font-style: italic; color: var(--deep-rose); }
+
+/* ─── Progress + Nav ─── */
+.nav-row {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.9rem;
+  margin-top: 1.25rem; width: 100%;
+}
+.dots { display: flex; gap: 5px; }
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--blush); transition: all 0.35s ease;
+}
+.dot.done   { background: var(--rose); opacity: 0.55; }
+.dot.active { background: var(--deep-rose); transform: scale(1.4); }
+.nxt {
+  background: transparent; border: none;
+  color: var(--text-soft); font-family: 'Lato', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  cursor: pointer; padding: 0.5rem 1rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.nxt:active { color: var(--deep-rose); }
+.nxt-arrow { font-size: 0.9rem; }
+
+/* ─── Final screen ─── */
+#final {
+  background: radial-gradient(ellipse at 50% 30%, #fde8ef 0%, #fdf2f0 70%);
+}
+.final-flower { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.final-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem; font-weight: 300; font-style: italic;
+  color: var(--deep-rose); text-align: center; line-height: 1.35; margin-bottom: 0.6rem;
+}
+.final-hint {
+  font-size: 0.72rem; color: var(--text-soft);
+  text-align: center; letter-spacing: 0.06em; margin-bottom: 2.5rem;
+  max-width: 280px; line-height: 1.7;
+}
+.choices {
+  display: flex; flex-direction: column;
+  gap: 0.9rem; width: 100%; max-width: 280px;
+}
+.btn-yes {
+  background: linear-gradient(135deg, #e8a0b0 0%, #c4607a 100%);
+  border: none; color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-style: italic;
+  padding: 1rem 1.5rem; border-radius: 100px; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(196,96,122,0.28);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-yes:active { transform: scale(0.96); }
+.btn-also {
+  background: transparent; border: 1.5px solid var(--rose);
+  color: var(--deep-rose);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic;
+  padding: 0.85rem 1.5rem; border-radius: 100px; cursor: pointer;
+}
+.btn-also:active { background: var(--blush); }
+.btn-no {
+  background: transparent; border: none;
+  color: var(--text-soft); font-family: 'Lato', sans-serif;
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.5rem; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* ─── Response screens ─── */
+#res-yes, #res-maybe, #res-no {
+  background: radial-gradient(ellipse at 40% 40%, #fde0ea 0%, #fdf4f0 70%);
+  text-align: center;
+}
+#res-no {
+  background: radial-gradient(ellipse at 40% 40%, #f0ede8 0%, #fdf4f0 70%);
+}
+.res-emoji { font-size: 3.2rem; margin-bottom: 1.2rem; }
+.res-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.22rem; font-weight: 300; font-style: italic;
+  color: var(--deep-rose); line-height: 1.75; max-width: 295px;
+}
+.res-footer {
+  margin-top: 1.5rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-soft);
+}
+
+/* ─── Music btn ─── */
+#music-btn {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(232,160,180,0.4);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.1rem;
+  box-shadow: 0 2px 12px rgba(196,96,122,0.12);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s;
+}
+#music-btn.visible { opacity: 1; pointer-events: all; }
+#music-btn.playing { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- ════ GATEWAY ════ -->
+<div id="gateway">
+  <div class="g-tag">17.06.2026 — personal</div>
+
+  <div class="g-main">
+    hey tanishq —<br>
+    <span>it's your birthday. open this.</span>
+  </div>
+  <div class="g-sub">
+    made with <em>zero budget</em> and <em>maximum love.</em><br>
+    it's worth it. i promise.
+  </div>
+
+  <div class="g-btns">
+    <button class="g-yes" onclick="gatewayYes()">okay, open it →</button>
+    <button class="g-no" onclick="gatewayNo()">not rn</button>
+  </div>
+
+  <div class="g-footer">built with actual effort (for once)</div>
+</div>
+
+<!-- ════ GATEWAY NO ════ -->
+<div id="g-no-screen">
+  <div class="gno-emoji">😭</div>
+  <div class="gno-text">
+    bro. <span>it's your birthday.</span><br><br>
+    and you clicked "not rn".<br>
+    classic tanishq behaviour.<br>
+    <span>*waiting patiently*</span>
+  </div>
+  <button class="gno-back" onclick="gatewayBack()">okay fine, open it</button>
+</div>
+
+<!-- ════ PROPOSAL ════ -->
+<div id="proposal">
+
+  <div class="petals" id="petals"></div>
+  <button id="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <!-- intro -->
+  <div class="screen" id="intro">
+    <div class="intro-bloom">🎂</div>
+    <div class="intro-name">tanishq</div>
+    <div class="intro-tagline">17 years on this planet.<br>and you're still somehow bearable.</div>
+    <button class="begin-btn" onclick="begin()">tap to open</button>
+  </div>
+
+  <!-- slide 1 -->
+  <div class="screen" id="s1">
+    <div class="letter-card">
+      <div class="letter-numeral">i</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        okay so first things first —<br><br>
+        <em>happy birthday, you absolute menace.</em> 17 years of you existing on this earth and somehow the world is still standing.<br><br>
+        this whole thing is for you. because you deserve a proper birthday, not just a generic "hbd bro" text.<br><br>
+        so buckle up. there are 10 slides.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d1"></div>
+      <button class="nxt" onclick="go('s2')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 2 -->
+  <div class="screen" id="s2">
+    <div class="letter-card">
+      <div class="letter-numeral">ii</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        17 is actually kind of a big deal —<br><br>
+        not 16 (too cliché), not 18 (too much pressure).<br><br>
+        <em>17 is the year where things start to actually make sense.</em><br><br>
+        you're figuring out who you are, what you want, where you're headed. and honestly? the version of you at 17 is already someone worth celebrating.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d2"></div>
+      <button class="nxt" onclick="go('s3')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 3 -->
+  <div class="screen" id="s3">
+    <div class="letter-card">
+      <div class="letter-numeral">iii</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        here's what i know about you —<br><br>
+        you're the kind of person who makes every conversation more interesting than it needed to be.<br><br>
+        <em>you show up. you're real. you don't half-ass things.</em><br><br>
+        those are rare qualities. genuinely rarer than people think. and you've had them since day one.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d3"></div>
+      <button class="nxt" onclick="go('s4')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 4 -->
+  <div class="screen" id="s4">
+    <div class="letter-card">
+      <div class="letter-numeral">iv</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        i hope this year —<br><br>
+        <em>things go your way more than they don't.</em><br><br>
+        because you put in work that most people don't even see. and sometimes it feels like life isn't matching the energy you bring to it. but 17 is where that starts to shift.<br><br>
+        i really believe that for you.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d4"></div>
+      <button class="nxt" onclick="go('s5')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 5 -->
+  <div class="screen" id="s5">
+    <div class="letter-card">
+      <div class="letter-numeral">v</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        you know what's underrated about you?<br><br>
+        the way you can make something as basic as a regular conversation feel like the highlight of someone's day.<br><br>
+        <em>that's a superpower, honestly.</em><br><br>
+        not everyone has it. most people just talk. you actually connect.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d5"></div>
+      <button class="nxt" onclick="go('s6')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 6 -->
+  <div class="screen" id="s6">
+    <div class="letter-card">
+      <div class="letter-numeral">vi</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        and the memories —<br><br>
+        the dumb ones, the random ones, the ones that come back out of nowhere and make you smile for no reason 😭<br><br>
+        <em>those are the ones that actually matter.</em><br><br>
+        you've been part of enough of those moments that i felt like you deserved more than a text today.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d6"></div>
+      <button class="nxt" onclick="go('s7')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 7 -->
+  <div class="screen" id="s7">
+    <div class="letter-card">
+      <div class="letter-numeral">vii</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        and genuinely — thank you.<br><br>
+        for being the kind of person who actually gives a damn. in a world where everyone's in their own head all the time —<br><br>
+        <em>you actually show up for people.</em> and that means more than most people ever say out loud.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d7"></div>
+      <button class="nxt" onclick="go('s8')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 8 -->
+  <div class="screen" id="s8">
+    <div class="letter-card">
+      <div class="letter-numeral">viii</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        i want this year to be good for you —<br><br>
+        like actually good. not just "fine" or "could've been worse".<br><br>
+        <em>properly, genuinely good.</em><br><br>
+        the kind of year you look back on and go — yeah, that one changed things.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d8"></div>
+      <button class="nxt" onclick="go('s9')">continue <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 9 -->
+  <div class="screen" id="s9">
+    <div class="letter-card">
+      <div class="letter-numeral">ix</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body">
+        and if everything actually goes the way it should —<br><br>
+        <em>you're going to do something real.</em><br><br>
+        not just survive the year, not just get through it. actually build something. figure things out. become even more of the person you're already becoming.<br><br>
+        i have zero doubt about that.
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d9"></div>
+      <button class="nxt" onclick="go('s10')">almost there <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- slide 10 -->
+  <div class="screen" id="s10">
+    <div class="letter-card">
+      <div class="letter-numeral">x</div>
+      <div class="letter-divider"></div>
+      <p class="letter-body" style="font-size:1.3rem; padding: 1rem 0;">
+        <em>happy 17, tanishq.<br><br>this one's yours. make it count.</em>
+      </p>
+      <div class="letter-divider"></div>
+    </div>
+    <div class="nav-row">
+      <div class="dots" id="d10"></div>
+      <button class="nxt" onclick="go('final')">and finally... <span class="nxt-arrow">›</span></button>
+    </div>
+  </div>
+
+  <!-- final -->
+  <div class="screen" id="final">
+    <div class="final-flower">🎂</div>
+    <div class="final-q">so, tanishq...<br>how does 17 feel?</div>
+    <div class="final-hint">be honest — this was way better than a "hbd" text 😭</div>
+    <div class="choices">
+      <button class="btn-yes"  onclick="go('res-yes')">okay this was actually sweet 🥹</button>
+      <button class="btn-also" onclick="go('res-maybe')">i'm still processing</button>
+      <button class="btn-no"   onclick="go('res-no')">bro made a whole website 💀</button>
+    </div>
+  </div>
+
+  <!-- res yes -->
+  <div class="screen" id="res-yes">
+    <div class="res-emoji">🎂🥹🎉</div>
+    <p class="res-text">okay that genuinely makes my day. you deserve every good thing coming your way this year, tanishq. i really mean that. happy birthday — go be 17 and make it ridiculous. 💗</p>
+    <p class="res-footer">now go celebrate properly 🎂</p>
+  </div>
+
+  <!-- res maybe -->
+  <div class="screen" id="res-maybe">
+    <div class="res-emoji">😭🎂</div>
+    <p class="res-text">that's fair. take your time. it's your birthday, you can feel whatever you want about it. but for what it's worth — you're genuinely one of the good ones, and i hope this year treats you like it. 💗</p>
+    <p class="res-footer">now go celebrate properly 🎂</p>
+  </div>
+
+  <!-- res no -->
+  <div class="screen" id="res-no">
+    <div class="res-emoji">💀</div>
+    <p class="res-text" style="color: var(--text-mid);">absolutely unhinged response on your birthday.<br><br>you read all 10 slides and clicked that. i respect the chaos honestly 😭<br><br>happy birthday anyway. you're stuck being celebrated.</p>
+    <p class="res-footer">now go celebrate properly 🎂</p>
+  </div>
+
+</div><!-- /proposal -->
+
+<script>
+const TOTAL = 10;
+let proposalStarted = false;
+
+/* ── Gateway ── */
+function gatewayYes() {
+  const gw = document.getElementById('gateway');
+  const pr = document.getElementById('proposal');
+  gw.classList.add('exit');
+  setTimeout(() => {
+    gw.style.display = 'none';
+    pr.classList.add('active');
+    buildProposal();
+  }, 950);
+}
+function gatewayNo() {
+  document.getElementById('gateway').style.opacity = '0';
+  document.getElementById('gateway').style.pointerEvents = 'none';
+  setTimeout(() => {
+    document.getElementById('g-no-screen').classList.add('active');
+  }, 400);
+}
+function gatewayBack() {
+  document.getElementById('g-no-screen').classList.remove('active');
+  document.getElementById('gateway').style.opacity = '1';
+  document.getElementById('gateway').style.pointerEvents = 'all';
+}
+
+/* ── Build proposal once ── */
+function buildProposal() {
+  if (proposalStarted) return;
+  proposalStarted = true;
+
+  // Petals
+  const pc = document.getElementById('petals');
+  const petalColors = [
+    ['#fde4ec','#f4a8c0'],['#fdd6e4','#f0b0c8'],['#fce8f0','#ebb8cc'],
+    ['#fdd8e8','#e8a8be'],['#fff0f5','#f4c0d0'],
+  ];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const c = petalColors[i % petalColors.length];
+    const sz = 8 + Math.random() * 10;
+    p.style.cssText = [
+      'left:' + Math.random()*100 + 'vw',
+      'width:' + sz + 'px',
+      'height:' + (sz * 1.3) + 'px',
+      'background:radial-gradient(ellipse at 35% 25%,' + c[0] + ',' + c[1] + ')',
+      'animation-duration:' + (9 + Math.random()*10) + 's',
+      'animation-delay:' + (Math.random()*14) + 's',
+      'opacity:0',
+    ].join(';');
+    pc.appendChild(p);
+  }
+
+  // Dots
+  for (let i = 1; i <= TOTAL; i++) {
+    const el = document.getElementById('d' + i);
+    if (!el) continue;
+    for (let j = 1; j <= TOTAL; j++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (j < i ? ' done' : j === i ? ' active' : '');
+      el.appendChild(d);
+    }
+  }
+
+  // Show intro
+  document.getElementById('intro').classList.add('active');
+  current = 'intro';
+}
+
+/* ── Navigation ── */
+let current = null;
+function go(id) {
+  if (current) {
+    const cur = document.getElementById(current);
+    if (cur) {
+      cur.classList.remove('active');
+      cur.classList.add('exit');
+      setTimeout(() => cur.classList.remove('exit'), 900);
+    }
+  }
+  setTimeout(() => {
+    const nxt = document.getElementById(id);
+    if (nxt) nxt.classList.add('active');
+    current = id;
+  }, 120);
+}
+
+function begin() {
+  startMusic();
+  document.getElementById('music-btn').classList.add('visible');
+  go('s1');
+}
+
+/* ── Web Audio melody ── */
+let ctx = null, playing = false;
+
+function startMusic() {
+  if (playing) return;
+  playing = true;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  document.getElementById('music-btn').classList.add('playing');
+  scheduleMelody();
+}
+
+function toggleMusic() {
+  if (!ctx) { startMusic(); return; }
+  if (playing) {
+    ctx.suspend(); playing = false;
+    document.getElementById('music-btn').classList.remove('playing');
+  } else {
+    ctx.resume(); playing = true;
+    document.getElementById('music-btn').classList.add('playing');
+  }
+}
+
+function tone(freq, t, dur, vol, type) {
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+  const flt = ctx.createBiquadFilter();
+  flt.type = 'lowpass'; flt.frequency.value = 1800; flt.Q.value = 0.7;
+  osc.type = type || 'sine';
+  osc.frequency.value = freq;
+  env.gain.setValueAtTime(0, t);
+  env.gain.linearRampToValueAtTime(vol, t + 0.12);
+  env.gain.setValueAtTime(vol, t + dur - 0.18);
+  env.gain.linearRampToValueAtTime(0, t + dur + 0.05);
+  osc.connect(flt); flt.connect(env); env.connect(ctx.destination);
+  osc.start(t); osc.stop(t + dur + 0.1);
+}
+
+function scheduleMelody() {
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const b = 0.52;
+  const mel = [
+    293.66,369.99,440.00,493.88,
+    587.33,493.88,440.00,369.99,
+    329.63,392.00,493.88,587.33,
+    523.25,440.00,369.99,293.66
+  ];
+  mel.forEach((f,i) => tone(f, now + i*b, b*1.3, 0.045));
+  const hi = [880,0,739.99,0,880,0,987.77,0,880,0,739.99,0,659.25,0,587.33,0];
+  hi.forEach((f,i) => { if(f) tone(f, now+i*b+0.1, b*1.1, 0.022); });
+  [146.83,164.81,130.81,146.83].forEach((f,i) =>
+    tone(f, now+i*4*b, 4*b*0.9, 0.035,'triangle')
+  );
+  setTimeout(scheduleMelody, (mel.length*b - 0.3)*1000);
+}
+</script>
+</body>
+</html>
